@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisah Kita</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background-color: #222;
+            background-size: cover;
+            background-position: center;
+            transition: background 1s ease-in-out;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* Menjaga teks agar tetap terbaca */
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 85%;
+            max-width: 500px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px 30px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #fff;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        #text {
+            color: #eee;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            min-height: 100px;
+            font-style: italic;
+        }
+
+        .btn-next {
+            margin-top: 25px;
+            padding: 12px 35px;
+            background: #fff;
+            color: #333;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-next:hover {
+            transform: scale(1.1);
+            background: #ffdde1;
+        }
+
+        .fade { animation: fadeIn 1s; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body id="bgBody">
+
+    <div class="overlay"></div>
+
+    <div class="container fade" id="contentWrapper">
+        <div class="card">
+            <h1 id="title">Untukmu</h1>
+            <p id="text">Klik tombol di bawah untuk melihat pesan...</p>
+            <button class="btn-next" onclick="generateRandom()">Lanjut Cerita</button>
+        </div>
+    </div>
+
+    <script>
+        // Array Gambar sesuai dengan file yang kamu upload
+        const images = [
+            'img/90849cac-6ae6-449d-af3e-aa6623426f16.jpeg',
+            'img/Cover Wattpad.jpeg',
+            'img/Starry Night Anime Aesthetic.jpeg',
+            'img/964feae5-0aee-4cfd-94e3-d076aef4f607.jpeg',
+            'img/This hug is so warm_.jpeg',
+            'img/💕.jpeg',
+            'img/Pengen balik lagi ke masa ini_.jpeg',
+            'img/b9744a85-42da-4a46-b206-e6d46e54c605.jpeg',
+            'img/f10c11e3-f20f-4e98-be9f-57e0f6c96d84.jpeg',
+            'img/757e752d-fd00-4369-9c85-a77134277a21.jpeg'
+        ];
+
+        // Daftar Kata-Kata Romantis & Random
+        const quotes = [
+            "Ada yang berpapasan namun tak saling kenal, ada yang saling kenal namun hanya berpapasan. Aku bersyukur kita lebih dari itu.",
+            "Rumah bukan hanya tentang tempat tinggal, tapi tentang di mana hatimu merasa tenang. Bagiku, itu kamu.",
+            "Mencintaimu adalah caraku mensyukuri keberadaanmu di dunia ini.",
+            "Di bawah langit yang sama, aku menitipkan doa agar kamu selalu bahagia.",
+            "Terima kasih telah menjadi bagian paling indah dari ceritaku.",
+            "Kadang aku ingin kembali ke masa lalu, hanya untuk mengenalmu lebih awal.",
+            "Sederhana saja: aku ingin kita terus seperti ini, selamanya.",
+            "Bukan tentang seberapa lama kita kenal, tapi seberapa dalam kita saling memahami.",
+            "Dalam diam pun, aku selalu mendoakan bahagiamu.",
+            "Kamu adalah alasan kenapa aku percaya kalau keajaiban itu nyata."
+        ];
+
+        function generateRandom() {
+            const bgBody = document.getElementById('bgBody');
+            const textEl = document.getElementById('text');
+            const wrapper = document.getElementById('contentWrapper');
+
+            // Efek Animasi
+            wrapper.classList.remove('fade');
+            void wrapper.offsetWidth; 
+            wrapper.classList.add('fade');
+
+            // Ambil Random Gambar & Kutipan
+            const randomImg = images[Math.floor(Math.random() * images.length)];
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+
+            // Update Tampilan
+            bgBody.style.backgroundImage = `url('${randomImg}')`;
+            textEl.innerText = `"${randomQuote}"`;
+        }
+
+        window.onload = generateRandom;
+    </script>
+</body>
+</html>
